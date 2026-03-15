@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Vanshiii ❤️</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:white;
+font-family:cursive;
+text-align:center;
+overflow:hidden;
+}
+
+#intro{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+button{
+padding:15px 30px;
+font-size:22px;
+border:none;
+border-radius:40px;
+background:#ff2e88;
+color:white;
+box-shadow:0 0 20px pink;
+}
+
+#envelope{
+display:none;
+margin-top:120px;
+cursor:pointer;
+font-size:40px;
+}
+
+#letter{
+display:none;
+max-width:700px;
+margin:auto;
+padding:20px;
+}
+
+#text{
+font-size:22px;
+line-height:1.9;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh);
+}
+}
+
+.glow{
+color:#ff4da6;
+text-shadow:0 0 20px #ff4da6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/ImperialMarch60.wav">
+</audio>
+
+<div id="intro">
+
+<h1 class="glow">A Special Message For Vanshiii ❤️</h1>
+
+<button onclick="start()">Open My Heart</button>
+
+</div>
+
+<div id="envelope">
+
+📩 Click To Open Letter
+
+</div>
+
+<div id="letter">
+
+<h1 class="glow">For Vanshiii</h1>
+
+<div id="text"></div>
+
+<p>– Ashish</p>
+
+</div>
+
+<script>
+
+let message = `
+
+Jab se tum meri zindagi me aayi ho...
+
+tab se dil ne bas ek hi naam seekha hai — Vanshiii.
+
+3 saal ho gaye...
+
+par aaj bhi meri har dua me tum ho.
+
+Mujhe pata hai tum kisi aur se pyar karti ho...
+
+aur shayad meri jagah tumhari zindagi me kabhi nahi thi.
+
+Maine bahut koshish ki tumhe paane ki...
+
+par shayad meri kismat me tumhe chahna hi likha tha.
+
+Kabhi kabhi aaj bhi
+
+main tumhari photo se baat karta hoon.
+
+Maine social media chhod diya...
+
+apni posts delete kar di...
+
+par tumhari yaadein delete nahi kar paaya.
+
+Main tumse kuch maangne nahi aaya...
+
+bas itna batane aaya hoon
+
+ki ek dil aaj bhi
+
+sirf tumhare liye dhadakta hai.
+
+Agar kabhi meri yaad aaye
+
+to bas itna samajhna
+
+koi tha jo tumhe
+
+khud se bhi zyada chahta tha.
+
+`;
+
+let i=0;
+
+function start(){
+
+document.getElementById("intro").style.display="none";
+
+document.getElementById("envelope").style.display="block";
+
+document.getElementById("music").play();
+
+}
+
+document.getElementById("envelope").onclick=function(){
+
+this.style.display="none";
+
+document.getElementById("letter").style.display="block";
+
+typing();
+
+}
+
+function typing(){
+
+if(i<message.length){
+
+document.getElementById("text").innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(typing,45);
+
+}
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},5000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
